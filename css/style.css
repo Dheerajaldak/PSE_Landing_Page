@@ -405,6 +405,9 @@ a {
 
 /* Mobile (Stack vertically) */
 @media (max-width: 600px) {
+.stats {
+  padding: 50px 20px;
+}
   .stats__container {
     gap: 20px;
   }
@@ -628,7 +631,7 @@ a {
 .txt-italic {
   font-family: "Georgia", "Times New Roman", serif;
   font-style: italic;
-  color: #9B4DF0;
+  color: #9b4df0;
   font-size: 22px;
   margin: 0;
 }

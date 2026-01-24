@@ -23,7 +23,7 @@
 }
 
 body {
-  font-family: var(--font-main);
+  font-family: "Open Sans", sans-serif;
   color: #333;
   line-height: 1.5;
   background: #fff;
@@ -86,7 +86,6 @@ a {
   justify-content: center;
 }
 .btn-split__text {
-  background-color: #fff;
   color: var(--c-purple-btn);
   padding: 0 20px;
   font-weight: 800;
@@ -331,7 +330,7 @@ a {
 
 .stats {
   /* Changed from 160px to 20px to prevent squeezing on smaller screens */
-  padding: 50px 20px;
+  padding: 50px 120px;
   background: #fff;
 }
 
@@ -425,74 +424,117 @@ a {
   }
 }
 /* ========================
-   LOGOS & MARQUEE
+   LOGOS & MARQUEE ANIMATION
    ======================== */
-/* --- Section Basics --- */
+
 .logos {
-  padding: 40px 20px; /* Added side padding so it doesn't touch screen edges */
+  padding: 60px 0;
   background: #fff;
+  overflow: hidden; /* Hides the scrollbar */
 }
 
 .section-title {
   text-align: center;
-  background: var(
-    --purple-gradient-vertical,
-    linear-gradient(to bottom, #4a148c, #7b1fa2)
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #0f0529; /* Dark Purple from your reference */
   font-size: 28px;
   font-weight: 700;
   margin-bottom: 40px;
 }
 
-/* --- The Grid System --- */
-.logo-grid {
-  display: grid;
-  /* This creates exactly 6 equal columns on desktop */
-  grid-template-columns: repeat(6, 1fr);
-  gap: 20px; /* Space between boxes */
-  max-width: 1400px;
-  margin: 0 auto;
+/* --- Marquee Container --- */
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 20px; /* Space between rows */
+  position: relative;
+}
+
+/* --- The Track (Flexbox) --- */
+.marquee-track {
+  display: flex;
+  gap: 30px; /* Space between cards */
+  width: max-content; /* Allows div to grow beyond screen width */
+  will-change: transform; /* Performance optimization */
 }
 
 /* --- Card Styling --- */
 .logo-card {
-  border: 1px solid #e0e0e0;
+  width: 200px; /* Fixed width is important for smooth loop calculation */
+  height: 100px;
   background: #fff;
-  padding: 10px;
-  height: 100px; /* Fixed height for consistency */
+  border: 1px solid #e0e0e0;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s;
-}
-
-.logo-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  padding: 10px;
+  flex-shrink: 0; /* Prevents squishing */
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .logo-card img {
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain; /* Keeps logos from distorting */
+  object-fit: contain;
 }
 
-/* --- Responsive Breakpoints --- */
+/* Hover Effect on Cards */
+.logo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border-color: #ccc;
+}
 
-/* Tablet: Change to 3 columns (2 rows) */
-@media (max-width: 1024px) {
-  .logo-grid {
-    grid-template-columns: repeat(3, 1fr);
+/* --- Animations --- */
+
+/* Scroll LEFT Animation */
+.track-left {
+  animation: scrollLeft 30s linear infinite;
+}
+
+/* Scroll RIGHT Animation */
+.track-right {
+  animation: scrollRight 30s linear infinite;
+}
+
+/* Keyframes */
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+  /* Moves halfway (because we doubled the content), creating infinite illusion */
+}
+
+@keyframes scrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
   }
 }
 
-/* Mobile: Change to 2 columns (3 rows) */
-@media (max-width: 600px) {
-  .logo-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+/* --- Pause on Hover --- */
+/* When mouse enters the wrapper, pause the track inside */
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* --- Mobile Adjustments --- */
+@media (max-width: 768px) {
+  .logo-card {
+    width: 150px; /* Smaller cards on mobile */
+    height: 80px;
+  }
+  .marquee-track {
+    gap: 15px;
   }
 }
 /* ========================
@@ -571,12 +613,13 @@ a {
 
 .appointment__text {
   max-width: 550px;
+  padding: 20px;
 }
 
 .appointment__heading {
   font-family: sans-serif;
   font-size: 48px;
-  font-weight: 700;
+  font-weight: 500;
   color: #2b1368;
   line-height: 1.1;
   margin: 15px 0;
@@ -585,7 +628,7 @@ a {
 .txt-italic {
   font-family: "Georgia", "Times New Roman", serif;
   font-style: italic;
-  color: #666;
+  color: #9B4DF0;
   font-size: 22px;
   margin: 0;
 }
@@ -605,7 +648,7 @@ a {
 }
 
 .btn-split__icon {
-  background-color: #2b1368;
+  background: var(--purple-to-dark);
   color: #fff;
   padding: 12px 16px;
   display: flex;
@@ -850,7 +893,7 @@ a {
    FOOTER STRUCTURE
    ======================== */
 .footer {
-  background: #0b0220; /* Deep purple as per your code */
+  background: var(--purple-to-dark); /* Deep purple as per your code */
   color: #fff;
   padding-top: 60px;
   width: 100%;
@@ -979,8 +1022,10 @@ a {
   text-align: center;
   padding: 25px 20px;
   font-size: 13px;
-  opacity: 0.6;
-  background: #0b0220;
+  font-family: "Open Sans", sans-serif;
+  font-weight: 500;
+  background: #ffffff;
+  color: #000e38;
 }
 
 /* ========================
